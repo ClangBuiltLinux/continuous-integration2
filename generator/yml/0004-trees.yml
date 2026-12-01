@@ -6,8 +6,6 @@ trees:
   - &stable-6_12      {git_repo: *stable-url,   git_ref: linux-6.12.y,        name: "6.12"}
   - &stable-6_6       {git_repo: *stable-url,   git_ref: linux-6.6.y,         name: "6.6"}
   - &stable-6_1       {git_repo: *stable-url,   git_ref: linux-6.1.y,         name: "6.1"}
-  - &stable-5_15      {git_repo: *stable-url,   git_ref: linux-5.15.y,        name: "5.15"}
-  - &stable-5_10      {git_repo: *stable-url,   git_ref: linux-5.10.y,        name: "5.10"}
   - &tip              {git_repo: *tip-url,      git_ref: master,              name: tip}
 tree_schedules:
   # For mainline, we want the three latest versions of LLVM to build every day during the merge
@@ -86,24 +84,6 @@ tree_schedules:
   - &stable-6_1_llvm_19            {<< : *llvm_19,      << : *stable-6_1,       << : *sun_twentyone}
   - &stable-6_1_llvm_18            {<< : *llvm_18,      << : *stable-6_1,       << : *sun_twentyone}
   - &stable-6_1_llvm_17            {<< : *llvm_17,      << : *stable-6_1,       << : *wed_three}
-
-  - &stable-5_15_llvm_tot          {<< : *llvm_tot,     << : *stable-5_15,      << : *sat_eighteen}
-  - &stable-5_15_llvm_latest       {<< : *llvm_latest,  << : *stable-5_15,      << : *sat_eighteen}
-  - &stable-5_15_llvm_22           {<< : *llvm_22,      << : *stable-5_15,      << : *sun_nine}
-  - &stable-5_15_llvm_21           {<< : *llvm_21,      << : *stable-5_15,      << : *sun_nine}
-  - &stable-5_15_llvm_20           {<< : *llvm_20,      << : *stable-5_15,      << : *sun_midnight}
-  - &stable-5_15_llvm_19           {<< : *llvm_19,      << : *stable-5_15,      << : *sat_twentyone}
-  - &stable-5_15_llvm_18           {<< : *llvm_18,      << : *stable-5_15,      << : *sat_twentyone}
-  - &stable-5_15_llvm_17           {<< : *llvm_17,      << : *stable-5_15,      << : *thur_six}
-
-  - &stable-5_10_llvm_tot          {<< : *llvm_tot,     << : *stable-5_10,      << : *sat_nine}
-  - &stable-5_10_llvm_latest       {<< : *llvm_latest,  << : *stable-5_10,      << : *sat_nine}
-  - &stable-5_10_llvm_22           {<< : *llvm_22,      << : *stable-5_10,      << : *sat_eighteen}
-  - &stable-5_10_llvm_21           {<< : *llvm_21,      << : *stable-5_10,      << : *sat_six}
-  - &stable-5_10_llvm_20           {<< : *llvm_20,      << : *stable-5_10,      << : *sat_six}
-  - &stable-5_10_llvm_19           {<< : *llvm_19,      << : *stable-5_10,      << : *sat_noon}
-  - &stable-5_10_llvm_18           {<< : *llvm_18,      << : *stable-5_10,      << : *sat_noon}
-  - &stable-5_10_llvm_17           {<< : *llvm_17,      << : *stable-5_10,      << : *sun_noon}
 
   # -tip flows into -next so we do not need super frequent builds but
   # it does to notice the source of problems before a formal bisect
